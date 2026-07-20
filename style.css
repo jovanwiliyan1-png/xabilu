@@ -1,0 +1,803 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+overflow:hidden;
+background:black;
+
+}
+
+canvas{
+
+display:block;
+
+}
+
+/* ==========================
+   Overlay
+========================== */
+
+#overlay{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* ==========================
+   Title
+========================== */
+
+#title{
+    position:absolute;
+    top:60px;
+    width:100%;
+    text-align:center;
+
+    color:white;
+
+    font-size:40px;
+
+    font-family:Arial, sans-serif;
+
+    font-weight:bold;
+
+    text-shadow:
+        0 0 10px white,
+        0 0 20px #ff66cc;
+
+    opacity:0;
+
+    animation:fadeIn 2s forwards;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ==========================
+   Welcome Card
+========================== */
+
+#welcome{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:320px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    color:white;
+
+    pointer-events:auto;
+
+    transition: 0.5s;
+}
+
+#welcome h1{
+
+    font-size:48px;
+
+    margin:0;
+
+}
+
+#welcome h2{
+
+    margin:15px 0 10px;
+
+}
+
+#welcome p{
+
+    opacity:.8;
+
+}
+
+#openBtn{
+
+    margin-top:20px;
+
+    padding:12px 30px;
+
+    border:none;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    background:#ff5ca8;
+
+    color:white;
+
+}
+
+/* ==========================
+   Letter Icon
+========================== */
+
+#letter{
+
+    position:absolute;
+
+    left:50%;
+    top:65%;
+
+    transform:translate(-50%,-50%);
+
+    font-size:70px;
+
+    opacity:0;
+
+    transition:0.6s;
+
+    pointer-events:none;
+
+    cursor:pointer;
+
+}
+
+/* ==========================
+   Message Card
+========================== */
+
+#message{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%) scale(0.8);
+
+    width:340px;
+
+    max-height:70vh;
+
+    overflow-y:auto;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    color:white;
+
+    text-align:center;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:0.5s;
+
+    z-index:30;
+
+}
+
+#message h2{
+
+    margin-bottom:20px;
+
+}
+
+#message p{
+
+    line-height:1.8;
+
+}
+
+#closeMessage{
+
+    margin-top:25px;
+
+    padding:12px 28px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#ff5ca8;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+#closeMessage:hover{
+
+    transform:scale(1.05);
+
+    background:#ff77bb;
+
+}
+
+/* ==========================
+   Floating Hearts
+========================== */
+
+#hearts{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:50;
+
+}
+
+.heart{
+
+    position:absolute;
+
+    bottom:-40px;
+
+    font-size:24px;
+
+    animation:floatHeart linear forwards;
+
+}
+
+@keyframes floatHeart{
+
+    from{
+
+        transform:translateY(0) scale(0.6);
+
+        opacity:0;
+
+    }
+
+    15%{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-110vh) scale(1.2);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ==========================
+   Photo Viewer
+========================== */
+
+#photoViewer{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.85);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.4s;
+
+    z-index:100;
+
+}
+
+#photoViewer img{
+
+    max-width:80%;
+
+    max-height:80%;
+
+    border-radius:20px;
+
+    box-shadow:0 0 40px rgba(255,255,255,.4);
+
+    transform:scale(.8);
+
+    transition:.4s;
+
+}
+
+#photoViewer img{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+#photoViewer .photoGlow{
+
+    position:absolute;
+
+    width:320px;
+
+    height:320px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,120,200,0.5),
+        transparent 70%
+    );
+
+    filter:blur(25px);
+
+    animation:glowMove 4s infinite alternate;
+
+}
+
+
+@keyframes glowMove{
+
+    from{
+
+        transform:scale(0.9);
+
+        opacity:0.5;
+
+    }
+
+
+    to{
+
+        transform:scale(1.2);
+
+        opacity:0.9;
+
+    }
+
+}
+
+#photoViewer.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+}
+
+#photoViewer.show img{
+
+    transform:scale(1);
+
+    animation:photoOpen 0.8s ease;
+
+}
+
+
+@keyframes photoOpen{
+
+    from{
+
+        transform:scale(0.5) rotate(-8deg);
+
+        opacity:0;
+
+        filter:blur(10px);
+
+    }
+
+
+    to{
+
+        transform:scale(1) rotate(0deg);
+
+        opacity:1;
+
+        filter:blur(0);
+
+    }
+
+}
+
+/* ==========================
+   Floating Hearts
+========================== */
+
+#hearts{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:50;
+
+}
+
+.heart{
+
+    position:absolute;
+
+    bottom:-40px;
+
+    font-size:24px;
+
+    animation:floatHeart linear forwards;
+
+}
+
+@keyframes floatHeart{
+
+    from{
+
+        transform:translateY(0) scale(0.6);
+
+        opacity:0;
+
+    }
+
+    15%{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-110vh) scale(1.2);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ==========================
+   Photo Caption
+========================== */
+
+#viewerContent{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+#viewerText{
+
+    color:white;
+
+    max-width:500px;
+
+    text-align:center;
+
+    line-height:1.8;
+
+    font-size:18px;
+
+    padding:0 20px;
+
+}
+
+#closeViewer{
+
+    padding:12px 30px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#ff5ca8;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+#closeViewer:hover{
+
+    transform:scale(1.05);
+
+    background:#ff77bb;
+
+}
+
+/* ==========================
+   Ending Screen
+========================== */
+
+#endingScreen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.92);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:white;
+
+    padding:40px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.8s;
+
+    z-index:200;
+
+}
+
+#endingScreen.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+}
+
+#endingScreen h1{
+
+    color:#ff77bb;
+
+    margin-bottom:25px;
+
+}
+
+#endingScreen p{
+
+    line-height:1.8;
+
+    max-width:600px;
+
+    margin-bottom:30px;
+
+}
+
+#endingScreen h3{
+
+    color:#cccccc;
+
+    font-weight:normal;
+
+}
+
+#finishMemory{
+
+    margin-top:10px;
+
+    padding:12px 30px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#8b5cf6;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+#finishMemory:hover{
+
+    transform:scale(1.05);
+
+    background:#a855f7;
+
+}
+
+#memoryComplete{
+
+    position:fixed;
+
+    top:20%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    color:white;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    text-align:center;
+
+    text-shadow:
+    0 0 10px #ff66cc,
+    0 0 25px #ff99dd;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:1s;
+
+    z-index:150;
+
+}
+
+
+#memoryComplete.show{
+
+    opacity:1;
+
+}
+
+#finalTransformBtn{
+
+    position: fixed;
+
+    left: 50%;
+
+    bottom: 30px;
+
+    transform: translateX(-50%);
+
+    width: 90%;
+
+    max-width: 360px;
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 40px;
+
+    background: linear-gradient(90deg,#ff4da6,#ff80c0);
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 20px rgba(255,100,180,.5);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity .6s, transform .6s;
+
+    z-index: 9999;
+
+}
+
+#finalTransformBtn.show{
+
+    opacity: 1;
+
+    pointer-events: auto;
+
+}
+
+#finalTransformBtn:hover{
+
+    transform: translateX(-50%) scale(1.05);
+
+}
+
+@media (max-width:768px){
+
+    #finalTransformBtn{
+
+        width:90%;
+
+        max-width:360px;
+
+        bottom:30px;
+
+        font-size:16px;
+
+        padding:15px;
+
+    }
+
+}
+
+#finalFade{
+
+    position:fixed;
+
+    inset:0;
+
+    background:black;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:3s ease;
+
+    z-index:160;
+
+}
+
+#finalFade.show{
+
+    opacity:1;
+
+}
